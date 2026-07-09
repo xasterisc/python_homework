@@ -35,3 +35,11 @@ def column_index(column_header):
 
 
 employee_id_column = column_index("employee_id")
+
+# Task 4: Find the Employee First Name
+
+
+def first_name(row_number):
+    idx = column_index("first_name")
+    row = employees["rows"][row_number]
+    return row[idx]
