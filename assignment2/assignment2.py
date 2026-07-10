@@ -1,5 +1,6 @@
 import csv
 import traceback
+import os
 
 # Task 2: Read a CSV File
 
@@ -106,3 +107,10 @@ def all_employees_dict():
 
 
 print("\nall_employees_dict:", all_employees_dict())
+
+# Task 10: Use the os Module
+
+
+def get_this_value():
+    os.environ["THISVALUE"] = "ABC"
+    return os.getenv("THISVALUE")
