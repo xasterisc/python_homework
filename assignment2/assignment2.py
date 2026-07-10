@@ -66,6 +66,13 @@ def employee_find_2(employee_id):
     )
 
 
+# employee_find: the list comprehension
+def employee_find_3(employee_id):
+    return [
+        row for row in employees["rows"] if int(row[employee_id_column]) == employee_id
+    ]
+
+
 # Task 7: Sort the Rows by last_name Using a Lambda
 
 
