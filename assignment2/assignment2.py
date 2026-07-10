@@ -43,3 +43,13 @@ def first_name(row_number):
     idx = column_index("first_name")
     row = employees["rows"][row_number]
     return row[idx]
+
+
+# Task 5: Find the Employee: a Function in a Function
+
+
+def employee_find(employee_id):
+    def employee_match(row):
+        return int(row[employee_id_column]) == employee_id
+
+    return list(filter(employee_match, employees["rows"]))
