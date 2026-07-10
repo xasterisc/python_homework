@@ -64,3 +64,16 @@ def employee_find_2(employee_id):
             lambda row: int(row[employee_id_column]) == employee_id, employees["rows"]
         )
     )
+
+
+# Task 7: Sort the Rows by last_name Using a Lambda
+
+
+def sort_by_last_name():
+    last_name_index = column_index("last_name")
+    employees["rows"].sort(key=lambda row: row[last_name_index])
+    return employees["rows"]
+
+
+sort_by_last_name()
+print("After sort by last name:", employees)
