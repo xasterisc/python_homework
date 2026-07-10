@@ -53,3 +53,14 @@ def employee_find(employee_id):
         return int(row[employee_id_column]) == employee_id
 
     return list(filter(employee_match, employees["rows"]))
+
+
+# Task 6: Find the Employee with a Lambda
+
+
+def employee_find_2(employee_id):
+    return list(
+        filter(
+            lambda row: int(row[employee_id_column]) == employee_id, employees["rows"]
+        )
+    )
