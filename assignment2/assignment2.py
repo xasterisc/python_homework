@@ -1,6 +1,7 @@
 import csv
 import traceback
 import os
+import custom_module
 
 # Task 2: Read a CSV File
 
@@ -114,3 +115,14 @@ print("\nall_employees_dict:", all_employees_dict())
 def get_this_value():
     os.environ["THISVALUE"] = "ABC"
     return os.getenv("THISVALUE")
+
+
+# Task 11: Creating Your Own Module
+
+
+def set_that_secret(new_secret):
+    custom_module.set_secret(new_secret)
+
+
+set_that_secret("open, sesame!")
+print("\nmodule secret now:", custom_module.secret)
