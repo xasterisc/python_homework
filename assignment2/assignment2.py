@@ -97,3 +97,12 @@ def employee_dict(row):
 
 
 print("employee_dict:", employee_dict(employees["rows"][0]))
+
+# Task 9: A dict of dicts, for All Employees
+
+
+def all_employees_dict():
+    return {row[employee_id_column]: employee_dict(row) for row in employees["rows"]}
+
+
+print("\nall_employees_dict:", all_employees_dict())
