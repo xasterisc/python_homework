@@ -84,3 +84,16 @@ def sort_by_last_name():
 
 sort_by_last_name()
 print("After sort by last name:", employees)
+
+# Task 8: Create a dict for an Employee
+
+
+def employee_dict(row):
+    return {
+        header: value
+        for header, value in zip(employees["fields"], row)
+        if header != "employee_id"
+    }
+
+
+print("employee_dict:", employee_dict(employees["rows"][0]))
