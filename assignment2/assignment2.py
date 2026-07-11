@@ -126,3 +126,28 @@ def set_that_secret(new_secret):
 
 set_that_secret("open, sesame!")
 print("\nmodule secret now:", custom_module.secret)
+
+# Task 12: Read minutes1.csv and minutes2.csv
+
+
+def _read_csv_to_tuple(file_path):
+    try:
+        with open(file_path, newline="") as f:
+            reader = csv.reader(f)
+            return {"fields": next(reader), "rows": [tuple(row) for row in reader]}
+    except (FileNotFoundError, csv.Error) as e:
+        print(f"Error reading {file_path}: {e}")
+        return None
+    except Exception:
+        traceback.print_exc()
+
+
+def read_minutes():
+    minutes1 = _read_csv_to_tuple("../csv/minutes1.csv")
+    minutes2 = _read_csv_to_tuple("../csv/minutes2.csv")
+    return minutes1, minutes2
+
+
+minutes1, minutes2 = read_minutes()
+print("\nminutes1:", minutes1)
+print("\nminutes2:", minutes2)
