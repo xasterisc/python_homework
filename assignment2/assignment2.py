@@ -172,8 +172,25 @@ def create_minutes_list():
 
 
 def create_minutes_list_1():
-    return [(x[0], datetime.strptime(x[1], "%B %d, %Y")) for x in minutes_set]
+    return [
+        (name, datetime.strptime(date_str, "%B %d, %Y"))
+        for name, date_str in minutes_set
+    ]
 
 
 minutes_list = create_minutes_list_1()
 print("\nminutes_list:", minutes_list)
+
+# Task 15: Write Out Sorted List
+
+
+def write_sorted_list():
+    sorted_data = sorted(minutes_list, key=lambda x: x[1])
+    converted_list = [(name, dt.strftime("%B %d, %Y")) for name, dt in sorted_data]
+    with open("./minutes.csv", mode="w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(minutes1["fields"])
+        writer.writerows(converted_list)
+    return converted_list
+
+write_sorted_list()
