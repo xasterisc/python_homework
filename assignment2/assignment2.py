@@ -2,6 +2,7 @@ import csv
 import traceback
 import os
 import custom_module
+from datetime import datetime
 
 # Task 2: Read a CSV File
 
@@ -160,3 +161,19 @@ def create_minutes_set():
 
 
 minutes_set = create_minutes_set()
+
+# Task 14: Convert to datetime
+
+
+def create_minutes_list():
+    return list(
+        map(lambda x: (x[0], datetime.strptime(x[1], "%B %d, %Y")), minutes_set)
+    )
+
+
+def create_minutes_list_1():
+    return [(x[0], datetime.strptime(x[1], "%B %d, %Y")) for x in minutes_set]
+
+
+minutes_list = create_minutes_list_1()
+print("\nminutes_list:", minutes_list)
