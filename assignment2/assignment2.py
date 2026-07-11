@@ -151,3 +151,12 @@ def read_minutes():
 minutes1, minutes2 = read_minutes()
 print("\nminutes1:", minutes1)
 print("\nminutes2:", minutes2)
+
+# Task 13: Create minutes_set
+
+
+def create_minutes_set():
+    return {*minutes1["rows"], *minutes2["rows"]}
+
+
+minutes_set = create_minutes_set()
