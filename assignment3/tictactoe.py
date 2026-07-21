@@ -49,7 +49,7 @@ class Board:
         )  # Modulo: the remainder, which represents the position within that chunk (the column).
 
         if self.board_array[row][col] != " ":
-            raise TictactoeException("That sport is taken.")
+            raise TictactoeException("That spot is taken.")
 
         self.board_array[row][col] = self.turn
         self.last_move = (row, col)
