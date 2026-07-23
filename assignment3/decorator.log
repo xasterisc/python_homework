@@ -1,0 +1,3 @@
+function: say_hello | positional: () | keyword: {} | return: None
+function: check_arguments | positional: (1, 'Apple', 3.14, True) | keyword: {} | return: True
+function: return_the_decorator | positional: () | keyword: {'user': 'Admin', 'status': 'Active'} | return: <function logger_decorator at 0x7fc7cb3a3110>
