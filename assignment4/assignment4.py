@@ -1,4 +1,5 @@
 import pandas as pd
+import json
 
 data = {
     "Name": ["Alice", "Bob", "Charlie"],
@@ -18,3 +19,30 @@ task1_older["Age"] = task1_older["Age"] + 1
 print(task1_older)
 
 task1_older.to_csv("employees.csv", index=False)
+
+task2_employees = pd.read_csv("employees.csv")
+print(task2_employees)
+
+json_data = [
+    {
+        "Name": "Eve",
+        "Age": 28,
+        "City": "Miami",
+        "Salary": 60000,
+    },
+    {
+        "Name": "Frank",
+        "Age": 40,
+        "City": "Seattle",
+        "Salary": 95000,
+    },
+]
+
+with open("additional_employees.json", mode="w") as f:
+    json.dump(json_data, f, indent=4)
+
+json_employees = pd.read_json("additional_employees.json")
+print(json_employees)
+
+more_employees = pd.concat([task2_employees, json_employees], ignore_index=True)
+print(more_employees)
