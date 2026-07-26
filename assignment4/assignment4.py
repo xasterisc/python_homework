@@ -57,3 +57,31 @@ employee_shape = more_employees.shape
 print(employee_shape)
 
 more_employees.info()
+
+dirty_data = pd.read_csv("dirty_data.csv")
+print(dirty_data)
+
+clean_data = dirty_data.copy()
+
+clean_data = clean_data.drop_duplicates()
+print(clean_data)
+
+clean_data["Age"] = pd.to_numeric(clean_data["Age"], errors="coerce")
+print(clean_data)
+
+clean_data["Salary"] = clean_data["Salary"].replace(["unknown", "n/a"], pd.NA)
+clean_data["Salary"] = pd.to_numeric(clean_data["Salary"], errors="coerce")
+print(clean_data)
+
+clean_data["Age"] = clean_data["Age"].fillna(clean_data["Age"].mean())
+clean_data["Salary"] = clean_data["Salary"].fillna(clean_data["Salary"].median())
+print(clean_data)
+
+clean_data["Hire Date"] = pd.to_datetime(
+    clean_data["Hire Date"], format="mixed", errors="coerce"
+)
+print(clean_data)
+
+clean_data["Name"] = clean_data["Name"].str.strip().str.upper()
+clean_data["Department"] = clean_data["Department"].str.strip().str.upper()
+print(clean_data)
